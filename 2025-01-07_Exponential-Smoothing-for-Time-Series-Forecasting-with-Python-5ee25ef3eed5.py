@@ -7,11 +7,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from data_io import read_csv
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import TimeSeriesSplit
 from statsmodels.tsa.holtwinters import ExponentialSmoothing, SimpleExpSmoothing
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -84,7 +85,6 @@ plt.legend()
 plt.savefig("Holt_Winters_example.png")
 plt.show()
 
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -213,7 +213,7 @@ def main(plot: bool = False):
             "EIA Net Generation — ETS forecast from Jan-Aug 2025 (history: 2024)"
         )
         ax.set_xlabel("")
-        signalplot.save("eia_expsmooth_last_fold.png")
+        plt.savefig("eia_expsmooth_last_fold.png")
 
 
 if __name__ == "__main__":
